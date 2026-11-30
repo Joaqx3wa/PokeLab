@@ -1,4 +1,11 @@
 @property --rip{syntax:'<percentage>';inherits:true;initial-value:0%}
+/* Keep unrevealed artwork hidden, including while replacing a flipped card. */
+#card:not([data-face=front]) .front{visibility:hidden}
+body[data-motion=full] #card.preparing .card-rotator,#card.preparing .card-rotator{transition:none!important;transform:rotateY(0deg)!important}
+#card{touch-action:none;-webkit-user-select:none;user-select:none}
+#card .face{pointer-events:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#card.swiping{cursor:grabbing;transition:none!important;will-change:transform}
+#card.settled.flipped{cursor:grab}
 @property --progress{syntax:'<number>';inherits:true;initial-value:0}
 @property --packet-float{syntax:'<length>';inherits:false;initial-value:0px}
 
