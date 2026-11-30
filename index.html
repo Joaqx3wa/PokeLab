@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f0e5"><title>Packlab · Tu colección</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="detail.css"><link rel="stylesheet" href="experience.css"></head>
+<body data-theme="dark">
+<script>try{document.body.dataset.theme=localStorage.getItem('packlab-theme')||'dark'}catch{}</script>
+<button id="theme-switch" class="theme-switch" type="button" aria-label="Cambiar a modo claro" aria-pressed="true">☀ Modo claro</button>
+<button id="edit" class="edit">✎ Mis cartas y sobres</button>
+<main class="frame" id="frame">
+  <header><h1 id="collection-title">PACKLAB</h1><p>edición 01 · tu colección ↑</p></header>
+  <div class="table" id="table">
+    <span class="star star1">✦</span><span class="star star2">✦</span><span class="star star3">✧</span>
+    <div id="pack" class="pack">
+      <div class="pack-shadow"></div>
+      <div class="wrapper cap"><div class="crimp"></div><div class="cap-type"><span>PACKLAB<br>BOOSTER PACK</span><span>PACK <b class="pack-number">001</b><br><b id="quantity">1 CARD INSIDE</b></span></div><div class="tear-label">TEAR HERE →</div></div>
+      <div class="wrapper pack-body"><div class="pack-print"><h2 id="pack-title">ARTE<br>EN<br>CARTAS.</h2><div class="sticker"><b>ART<br>INSIDE →</b><small>✧ ✧ ? <span>001/ART</span></small></div><div class="stamp">TU<br>ARTE</div><div class="paper"><img id="pack-art" alt="Arte de tu colección"><small>“una pequeña idea”</small></div><div class="pack-foot">SERIES 01<br>100% IMAGINATION</div></div><div class="crimp bottom-crimp"></div></div>
+      <button id="tear" class="tear" aria-label="Abrir sobre"><span class="rip-progress"></span><span class="rip-dashes"></span><span class="rip-handle">→</span></button>
+    </div>
+    <button id="card" class="card" hidden aria-label="Girar carta"><div class="card-rotator"><div class="face back"><span class="back-star one">✦</span><strong>PACKLAB<br>DECK</strong><small>tu arte. tu colección.</small><span class="back-star two">✦</span></div><div class="face front"><img id="card-image" alt="Carta revelada"><span class="holo"></span><span class="gloss"></span></div></div></button>
+  </div>
+  <section class="instructions" aria-live="polite"><p id="instruction">desliza por el borde superior</p><span id="hint">para rasgar el sobre</span><button id="next" class="next" hidden>✦ &nbsp; NEXT PACK &nbsp; ✦</button></section>
+  <nav class="tools" aria-label="Controles de apertura">
+    <button id="reset" aria-label="Reiniciar sobre" title="Reiniciar sobre">↻</button>
+    <button id="peek" aria-label="Ver cartas disponibles" title="Ver cartas disponibles"><svg width="21" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8Q12-6 23 8Q12 22 1 8Z"/><circle cx="12" cy="8" r="3"/></svg></button>
+    <button id="sound" aria-label="Desactivar sonido" aria-pressed="true" title="Desactivar sonido"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q25 12 19 19"/></svg><span id="mute" hidden>/</span></button>
+  </nav>
+</main>
+<div class="signature">PACKLAB <span>—</span> tu arte, otra dimensión.</div>
+<dialog id="editor">
+  <div class="dialog-head"><div><small>TU PEQUEÑO UNIVERSO</small><h2>Cartas y sobres</h2></div><button id="close" aria-label="Cerrar editor">×</button></div>
+  <label class="dropzone" id="dropzone"><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" multiple><strong>＋ Añade tus cartas</strong><span>Arrastra aquí o elige varias imágenes</span><small>PNG, JPG, WEBP · máximo 15 MB por imagen</small></label>
+  <div class="library-heading"><b id="total">0 cartas</b><span>Imágenes completas, sin recortar.</span></div>
+  <div class="finish-toolbar"><span>Acabado de las cartas</span><button id="all-holo" type="button">Todas Holo</button><button id="all-gloss" type="button">Todas Brillo</button><span id="finish-summary" aria-live="polite"></span></div><div id="library" class="library"></div><button id="demo" class="text-button">Añadir cartas de ejemplo</button><div class="divider"></div>
+  <div class="fields"><label>Nombre de la colección<input id="collection" maxlength="32" value="PACKLAB"></label><label>Nombre del pack<input id="title" maxlength="45" value="ARTE EN CARTAS."></label><label>Cartas por pack<select id="count"><option value="1">1 carta · como en el video</option><option value="3">3 cartas</option><option value="5">5 cartas</option><option value="10">10 cartas</option></select></label><label>Acabado<select id="finish"><option value="silver">Plateado</option><option value="gold">Dorado</option><option value="lilac">Lila</option></select></label></div>
+  <div class="image-settings"><label>↥ Imagen del sobre<input id="cover" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clear-cover" aria-label="Restaurar sobre original">↻</button></div>
+  <section class="back-settings"><div class="back-preview" id="back-preview" aria-label="Vista previa del reverso"><span>✦</span><strong id="back-preview-title">ARTE EN CARTAS.</strong><small>tu arte. tu colección.</small><span>✦</span></div><div><h3>Reverso de las cartas</h3><p>El diseño predeterminado muestra el nombre de tu pack. Puedes sustituirlo por tu propia imagen.</p><label class="back-upload">↥ Subir imagen del reverso<input id="back" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clear-back" class="text-button" type="button">Usar diseño predeterminado</button></div></section>
+  <label class="check"><input id="random" type="checkbox" checked> Elegir cartas al azar</label>
+  <p class="privacy">Se guarda en este navegador. Tus imágenes no se envían a un servidor.</p><p id="status" role="status"></p><button id="done" class="done">Listo, abrir mi sobre →</button>
+</dialog>
+<script src="app.js"></script>
+</body></html>
