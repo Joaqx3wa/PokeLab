@@ -1,0 +1,20 @@
+PACKLAB AUDIO CREDITS
+Verified 2026-11-30
+
+pack-open.mp3: cards-pack-open-1.ogg
+card-out.mp3: cards-pack-take-out-1.ogg
+card-flip.mp3: card-slide-1.ogg
+card-place.mp3: card-place-1.ogg
+Author: Kenney Vleugels (Kenney.nl), Casino Audio 1.1.
+Source: https://kenney.nl/assets/casino-audio
+Download mirror: https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+License: Creative Commons Zero, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Original package License.txt: "You may use these assets in personal and commercial projects. Credit (Kenney or www.kenney.nl) would be nice but is not mandatory."
+Changes: removed initial silence, limited peaks, mono MP3 encoding.
+
+reveal.mp3: first 1.8 seconds of Dreamcatcher (0040).
+Author: Joseph SARDIN / BigSoundBank.
+Source: https://bigsoundbank.com/dreamcatcher-s0040.html
+License: CC0 1.0, https://bigsoundbank.com/licenses.html
+Changes: excerpt, fades, level adjustment and mono MP3 encoding.
